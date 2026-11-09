@@ -8,11 +8,16 @@ validation analysis was frozen:
 
 Integrity checks (MD5s / row-by-row comparisons, before vs after):
 - The 12 earlier test metric/prediction files are unchanged.
-- The 5%/20% rows of every CSV in this folder are identical to the 2026-11-08 version, which is in Git commit `7528531`.
+- The 5%/20% rows of every CSV in this folder are identical to the 2026-11-08 version (checked against a local backup before
+  release; the backup itself is not published).
   The test bootstrap draws the 5% and 20% resamples before the 100% ones, so adding 100% did not change them.
 - The validation files were not modified by the test step.
 
 ## Pre-specified protocol (fixed before test data were used)
+The 5% and 20% arms were specified before any test data were used. The 100% arm was added afterwards, on 2026-11-09, after
+the 5%/20% test results had been seen. It used the identical, unchanged protocol (no hyperparameter, architecture,
+checkpoint or threshold choices were revisited), so the decision to add it is the only step that followed the test results.
+
 - **Configurations:** {baseline, p4} × {5%, 20%, 100%} × seeds {42, 43, 44}, standard augmentation.
   **All 18 runs are reported**; no seed selection.
 - **Training:** batch 16, Adam lr 1e-3, max 5 epochs, patience 3. The architectures and the protocol are identical at every
@@ -110,4 +115,5 @@ Full per-seed CIs are in `final_test_paired_bootstrap_slide_clustered.csv`. For 
   **validation** patches (TP/TN/FP/FN chosen with a fixed random state).
   - These are qualitative only and carry no biological or clinical meaning.
   - They were not regenerated for 100%.
-- The 2026-11-08 versions of the CSVs, JSON, README and figures (5% and 20% only) are in Git commit `7528531`.
+- The 2026-11-08 versions of the CSVs, JSON, README and figures (5% and 20% only) are superseded by the files above and are
+  not included in this repository.

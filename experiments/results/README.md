@@ -189,7 +189,7 @@ Interpretation (validation only, pilot budget):
   (`pmset -g log`) and no MPS/memory errors.
 - Wall-clock times are in `full_100pct_runtimes.tsv`: baseline 1,746 / 1,802 / 1,794 s; p4 4,253 / 4,283 / 4,268 s.
   The total for the six runs is 5 h 02 min.
-- Integrity: before the analysis was re-run, the validation analysis files were backed up; those versions are in Git commit `7528531`. After re-running
+- Integrity: before the analysis was re-run, the validation analysis files were backed up locally (the backup is not published). After re-running
   `stats_analysis --n_boot 2000` and `aggregate_results`, all 5%/20% rows are **identical** to the backed-up versions; only 100%
   rows were added. Bootstrap groups are processed in sorted order, so the 100% group draws last.
 

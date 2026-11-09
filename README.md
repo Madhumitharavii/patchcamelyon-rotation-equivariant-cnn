@@ -17,9 +17,10 @@ on the official held-out test split.
 reducing the amount of training data required to learn equivalent visual patterns.
 
 ## Main findings (stated only as far as the measurements support)
-**Key result.** p4 outperformed the parameter-matched baseline at all three training fractions on the final test set. The
-clearest evidence for improved data efficiency was at 5% training data, where test AUPRC improved by
-**+0.028 [+0.016, +0.044]**.
+**Key result.** On the final test set, p4 had a higher seed-mean AUROC and AUPRC than the parameter-matched baseline at all
+three training fractions. The difference was clearly non-zero at 5% and 100%, but not at 20%, where both confidence
+intervals include zero. The clearest evidence for improved data efficiency was at 5% training data, where test AUPRC
+improved by **+0.028 [+0.016, +0.044]**.
 
 ### Detailed results
 Seed-mean paired differences (p4 − baseline) with 95% slide-clustered bootstrap CIs; validation = held-out validation

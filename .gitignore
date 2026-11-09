@@ -42,6 +42,6 @@ experiments/results/*
 !experiments/results/*_metrics.json
 !experiments/results/final/
 !experiments/results/full_100pct_runtimes.tsv
-# local pre-100% backups: byte-identical to commit 7528531, kept on disk only
+# local pre-100% backups of the 5%/20% results, kept on disk only
 experiments/results/archive_*/
 experiments/results/final/archive_*/
