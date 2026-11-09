@@ -1,0 +1,9 @@
+# Direct dependencies (versions as installed in the project .venv, Python 3.10.11)
+torch==2.14.1
+numpy==2.2.6
+h5py==3.16.0
+pandas==2.3.3
+scikit-learn==1.7.2
+scikit-image==0.25.2
+matplotlib==3.10.9
+tqdm==4.70.1

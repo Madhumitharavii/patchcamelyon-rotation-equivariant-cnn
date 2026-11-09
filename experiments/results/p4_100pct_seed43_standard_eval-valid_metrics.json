@@ -1,0 +1,53 @@
+{
+  "run_name": "p4_100pct_seed43_standard",
+  "checkpoint_epoch": 3,
+  "split": "valid",
+  "n": 32768,
+  "patch_metrics": {
+    "n": 32768,
+    "threshold": 0.5,
+    "accuracy": 0.88165283203125,
+    "precision": 0.9554437395172463,
+    "recall_sensitivity": 0.8004154193903109,
+    "specificity": 0.962741630587231,
+    "f1": 0.8710856990886601,
+    "auroc": 0.9548512523678384,
+    "auprc": 0.9601631853816801,
+    "confusion_matrix": {
+      "tn": 15788,
+      "fp": 611,
+      "fn": 3267,
+      "tp": 13102
+    }
+  },
+  "slide_proxy_max_prob_metrics": {
+    "n": 54,
+    "threshold": 0.5,
+    "accuracy": 0.4444444444444444,
+    "precision": 0.4230769230769149,
+    "recall_sensitivity": 0.9999999999999546,
+    "specificity": 0.06249999999999804,
+    "f1": 0.5945945945941606,
+    "auroc": 0.9957386363636364,
+    "auprc": 0.9941460055096418,
+    "confusion_matrix": {
+      "tn": 2,
+      "fp": 30,
+      "fn": 0,
+      "tp": 22
+    }
+  },
+  "n_slides": 54,
+  "train_config": {
+    "model": "p4",
+    "data_fraction": 1.0,
+    "n_train": 262144,
+    "epochs": 5,
+    "batch_size": 16,
+    "lr": 0.001,
+    "aug": "standard",
+    "seed": 43,
+    "n_params": 388113
+  },
+  "note": "Validation result (pilot-scale training budget)."
+}

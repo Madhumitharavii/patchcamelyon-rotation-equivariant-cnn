@@ -1,0 +1,7 @@
+run	start	end	wall_sec	status
+baseline_100pct_seed42_standard	1794168553	1794170299	1746	OK
+baseline_100pct_seed43_standard	1794170301	1794172103	1802	OK
+baseline_100pct_seed44_standard	1794172104	1794173898	1794	OK
+p4_100pct_seed42_standard	1794173900	1794178153	4253	OK
+p4_100pct_seed43_standard	1794178154	1794182437	4283	OK
+p4_100pct_seed44_standard	1794182438	1794186706	4268	OK

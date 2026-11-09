@@ -1,0 +1,80 @@
+{
+  "config": {
+    "model": "baseline",
+    "data_fraction": 0.05,
+    "max_train": null,
+    "val_size": 4096,
+    "epochs": 5,
+    "batch_size": 16,
+    "lr": 0.001,
+    "aug": "minimal",
+    "seed": 42,
+    "patience": 3,
+    "num_workers": 0,
+    "cache": true,
+    "device": "auto",
+    "train_split": "train",
+    "tag": "",
+    "run_name": "baseline_5pct_seed42_minimal",
+    "n_train": 13108,
+    "n_val": 4096,
+    "n_params": 389153,
+    "optimizer": "Adam",
+    "loss": "BCEWithLogitsLoss",
+    "selection_metric": "val_auroc",
+    "env": {
+      "python": "3.10.11",
+      "torch": "2.14.1",
+      "numpy": "2.2.6",
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "device": "mps",
+      "mps_available": true,
+      "deterministic_note": "MPS kernels are not guaranteed bitwise deterministic; seeds fix sampling and init."
+    },
+    "total_train_sec": 74.64050579071045,
+    "best_val_auroc_selection_subset": 0.891433135445724
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.46851280103342396,
+      "val_loss": 0.4381125569343567,
+      "val_auroc": 0.891433135445724,
+      "val_acc": 0.794921875,
+      "val_f1": 0.7843942505128478,
+      "epoch_train_sec": 16.94340991973877,
+      "train_img_per_sec": 773.6341186392129
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.42010357083799926,
+      "val_loss": 0.43681007623672485,
+      "val_auroc": 0.8899628066661899,
+      "val_acc": 0.8193359375,
+      "val_f1": 0.8153692614765456,
+      "epoch_train_sec": 16.155217170715332,
+      "train_img_per_sec": 811.3787553262334
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3996250754563882,
+      "val_loss": 0.5495178699493408,
+      "val_auroc": 0.8604863743652099,
+      "val_acc": 0.709228515625,
+      "val_f1": 0.6229819563148329,
+      "epoch_train_sec": 16.06752109527588,
+      "train_img_per_sec": 815.8072376114055
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3781973359731774,
+      "val_loss": 0.5094912052154541,
+      "val_auroc": 0.885200629425649,
+      "val_acc": 0.747314453125,
+      "val_f1": 0.6931514971830385,
+      "epoch_train_sec": 16.386016845703125,
+      "train_img_per_sec": 799.9503554420724
+    }
+  ]
+}

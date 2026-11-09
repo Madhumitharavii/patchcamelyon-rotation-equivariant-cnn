@@ -1,0 +1,53 @@
+{
+  "run_name": "baseline_100pct_seed43_standard",
+  "checkpoint_epoch": 2,
+  "split": "test",
+  "n": 32768,
+  "patch_metrics": {
+    "n": 32768,
+    "threshold": 0.5,
+    "accuracy": 0.800933837890625,
+    "precision": 0.9602092284700167,
+    "recall_sensitivity": 0.6277095927214996,
+    "specificity": 0.9740101275089988,
+    "f1": 0.7591478048955821,
+    "auroc": 0.931714974917597,
+    "auprc": 0.9380668325920359,
+    "confusion_matrix": {
+      "tn": 15965,
+      "fp": 426,
+      "fn": 6097,
+      "tp": 10280
+    }
+  },
+  "slide_proxy_max_prob_metrics": {
+    "n": 129,
+    "threshold": 0.5,
+    "accuracy": 0.4883720930232558,
+    "precision": 0.42608695652173545,
+    "recall_sensitivity": 0.9999999999999796,
+    "specificity": 0.17499999999999782,
+    "f1": 0.5975609756093297,
+    "auroc": 0.984438775510204,
+    "auprc": 0.9776489879936734,
+    "confusion_matrix": {
+      "tn": 14,
+      "fp": 66,
+      "fn": 0,
+      "tp": 49
+    }
+  },
+  "n_slides": 129,
+  "train_config": {
+    "model": "baseline",
+    "data_fraction": 1.0,
+    "n_train": 262144,
+    "epochs": 5,
+    "batch_size": 16,
+    "lr": 0.001,
+    "aug": "standard",
+    "seed": 43,
+    "n_params": 389153
+  },
+  "note": "FINAL TEST RESULT - official PCam test split, evaluated once; threshold 0.5 here, validation-derived thresholds applied in src/utils/final_test_analysis.py"
+}

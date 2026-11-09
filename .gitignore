@@ -1,0 +1,47 @@
+# --- environment ---
+.venv/
+venv/
+.env
+.env.*
+
+# --- Python caches ---
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- macOS ---
+.DS_Store
+
+# --- data (PCam ~8.5 GB; download with src/data/download_pcam.py) ---
+data/raw/
+data/processed/
+*.h5
+*.h5.gz
+*.progress.json
+
+# --- model weights ---
+checkpoints/
+*.pt
+*.pth
+*.pkl
+
+# --- experiment outputs: ignore bulky per-run artifacts, keep small summaries ---
+*.log
+experiments/results/*
+!experiments/results/README.md
+!experiments/results/dataset_audit.txt
+!experiments/results/mps_benchmark.json
+!experiments/results/aggregate_valid.csv
+!experiments/results/per_run_valid.csv
+!experiments/results/heldout_threshold_tuned_per_run.csv
+!experiments/results/paired_bootstrap_slide_clustered.csv
+!experiments/results/paired_bootstrap_config.json
+!experiments/results/*_history.json
+!experiments/results/*_metrics.json
+!experiments/results/final/
+!experiments/results/full_100pct_runtimes.tsv
+# local pre-100% backups: byte-identical to commit 7528531, kept on disk only
+experiments/results/archive_*/
+experiments/results/final/archive_*/

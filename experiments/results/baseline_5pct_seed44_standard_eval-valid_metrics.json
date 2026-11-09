@@ -1,0 +1,53 @@
+{
+  "run_name": "baseline_5pct_seed44_standard",
+  "checkpoint_epoch": 4,
+  "split": "valid",
+  "n": 32768,
+  "patch_metrics": {
+    "n": 32768,
+    "threshold": 0.5,
+    "accuracy": 0.821624755859375,
+    "precision": 0.7988414357110404,
+    "recall_sensitivity": 0.8593072270755696,
+    "specificity": 0.7840112201963534,
+    "f1": 0.8279718633188048,
+    "auroc": 0.89639844257254,
+    "auprc": 0.8841207827166886,
+    "confusion_matrix": {
+      "tn": 12857,
+      "fp": 3542,
+      "fn": 2303,
+      "tp": 14066
+    }
+  },
+  "slide_proxy_max_prob_metrics": {
+    "n": 54,
+    "threshold": 0.5,
+    "accuracy": 0.4074074074074074,
+    "precision": 0.40740740740739984,
+    "recall_sensitivity": 0.9999999999999546,
+    "specificity": 0.0,
+    "f1": 0.578947368420626,
+    "auroc": 0.8423295454545454,
+    "auprc": 0.790540751875018,
+    "confusion_matrix": {
+      "tn": 0,
+      "fp": 32,
+      "fn": 0,
+      "tp": 22
+    }
+  },
+  "n_slides": 54,
+  "train_config": {
+    "model": "baseline",
+    "data_fraction": 0.05,
+    "n_train": 13108,
+    "epochs": 5,
+    "batch_size": 16,
+    "lr": 0.001,
+    "aug": "standard",
+    "seed": 44,
+    "n_params": 389153
+  },
+  "note": "PILOT result - not the final experiment."
+}

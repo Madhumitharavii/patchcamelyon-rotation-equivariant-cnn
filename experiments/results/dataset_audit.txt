@@ -1,0 +1,64 @@
+PCam DATASET AUDIT
+Source: Zenodo record 2546921 (https://zenodo.org/records/2546921), docs https://github.com/basveeling/pcam
+
+== Files in data/raw ==
+  camelyonpatch_level_2_split_test_meta.csv                       1.61 MB
+  camelyonpatch_level_2_split_test_x.h5                         906.04 MB
+  camelyonpatch_level_2_split_test_y.h5                           0.03 MB
+  camelyonpatch_level_2_split_train_meta.csv                     15.05 MB
+  camelyonpatch_level_2_split_train_x.h5                       7248.30 MB
+  camelyonpatch_level_2_split_train_y.h5                          0.26 MB
+  camelyonpatch_level_2_split_valid_meta.csv                      1.85 MB
+  camelyonpatch_level_2_split_valid_x.h5                        906.04 MB
+  camelyonpatch_level_2_split_valid_y.h5                          0.03 MB
+  download.log                                                    0.00 MB
+
+== HDF5 contents ==
+  train_x['x']: shape=(262144, 96, 96, 3) dtype=uint8 chunks=(32, 96, 96, 3) compression=None
+     first-256 pixel stats: min=0 max=255 mean=162.55
+  train_y['y']: shape=(262144, 1, 1, 1) dtype=uint8 chunks=None compression=None
+  valid_x['x']: shape=(32768, 96, 96, 3) dtype=uint8 chunks=(32, 96, 96, 3) compression=None
+     first-256 pixel stats: min=0 max=255 mean=160.47
+  valid_y['y']: shape=(32768, 1, 1, 1) dtype=uint8 chunks=None compression=None
+  test_x['x']: shape=(32768, 96, 96, 3) dtype=uint8 chunks=(32, 96, 96, 3) compression=None
+     first-256 pixel stats: min=0 max=255 mean=160.72
+  test_y['y']: shape=(32768, 1, 1, 1) dtype=uint8 chunks=None compression=None
+
+== Labels ==
+  train: n=262144 values={0: 131072, 1: 131072} positive fraction=0.5000
+  valid: n=32768 values={0: 16399, 1: 16369} positive fraction=0.4995
+  test: n=32768 values={0: 16391, 1: 16377} positive fraction=0.4998
+
+== Metadata CSV ==
+  train: rows=262144 columns=['coord_y', 'coord_x', 'tumor_patch', 'center_tumor_patch', 'wsi'] dtypes={'coord_y': 'int64', 'coord_x': 'int64', 'tumor_patch': 'bool', 'center_tumor_patch': 'bool', 'wsi': 'object'}
+     index is 0..N-1: True
+     unique wsi=216  wsi name prefixes=['camelyon16_train_normal', 'camelyon16_train_tumor']
+     patches per wsi: min=537 median=697 max=3800
+     agreement(label y, meta 'center_tumor_patch') = 1.000000
+     agreement(label y, meta 'tumor_patch') = 0.997433
+  valid: rows=32768 columns=['coord_y', 'coord_x', 'tumor_patch', 'center_tumor_patch', 'wsi'] dtypes={'coord_y': 'int64', 'coord_x': 'int64', 'tumor_patch': 'bool', 'center_tumor_patch': 'bool', 'wsi': 'object'}
+     index is 0..N-1: True
+     unique wsi=54  wsi name prefixes=['camelyon16_train_normal', 'camelyon16_train_tumor']
+     patches per wsi: min=259 median=345 max=1728
+     agreement(label y, meta 'center_tumor_patch') = 1.000000
+     agreement(label y, meta 'tumor_patch') = 0.997284
+  test: rows=32768 columns=['coord_y', 'coord_x', 'tumor_patch', 'center_tumor_patch', 'wsi'] dtypes={'coord_y': 'int64', 'coord_x': 'int64', 'tumor_patch': 'bool', 'center_tumor_patch': 'bool', 'wsi': 'object'}
+     index is 0..N-1: True
+     unique wsi=129  wsi name prefixes=['camelyon16_test']
+     patches per wsi: min=98 median=140 max=716
+     agreement(label y, meta 'center_tumor_patch') = 1.000000
+     agreement(label y, meta 'tumor_patch') = 0.997040
+
+== Slide (wsi) overlap between splits ==
+  |train ∩ valid| = 0  []
+  |train ∩ test| = 0  []
+  |valid ∩ test| = 0  []
+  slide-disjoint according to metadata 'wsi' column: True
+
+== Label rule (verbatim from official README, github.com/basveeling/pcam) ==
+  "A positive label indicates that the center 32x32px region of a patch contains at least one pixel of tumor tissue. Tumor tissue in the outer region of the patch does not influence the label."
+
+== Notes ==
+  * MD5s were verified against the Zenodo API checksums. The GitHub README table lists the valid/test
+    x and y MD5s in swapped order relative to Zenodo; Zenodo values (computed on the files) were used.
+  * The README states the meta CSV 'is not used in training for or evaluating the benchmark'.

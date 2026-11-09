@@ -1,0 +1,9 @@
+{
+  "label": "FINAL TEST RESULTS",
+  "split": "official PCam test (32,768 patches)",
+  "n_test_slides": 129,
+  "runs": "5%/20%/100% x seeds 42,43,44 x {baseline,p4}, standard aug",
+  "threshold": "per-run Youden J chosen on the validation TUNE subset (4,096 patches, seed 12345)",
+  "bootstrap": "slide-clustered paired, 2000 replicates, rng seed 0",
+  "caveat": "Bootstrap covers test-slide sampling only, not training-seed variance (3 seeds)."
+}

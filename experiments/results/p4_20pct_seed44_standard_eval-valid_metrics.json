@@ -1,0 +1,53 @@
+{
+  "run_name": "p4_20pct_seed44_standard",
+  "checkpoint_epoch": 5,
+  "split": "valid",
+  "n": 32768,
+  "patch_metrics": {
+    "n": 32768,
+    "threshold": 0.5,
+    "accuracy": 0.87939453125,
+    "precision": 0.8583136145899464,
+    "recall_sensitivity": 0.9085466430447796,
+    "specificity": 0.8502957497408379,
+    "f1": 0.8827160493822164,
+    "auroc": 0.9530230962864932,
+    "auprc": 0.9542875708965672,
+    "confusion_matrix": {
+      "tn": 13944,
+      "fp": 2455,
+      "fn": 1497,
+      "tp": 14872
+    }
+  },
+  "slide_proxy_max_prob_metrics": {
+    "n": 54,
+    "threshold": 0.5,
+    "accuracy": 0.4074074074074074,
+    "precision": 0.40740740740739984,
+    "recall_sensitivity": 0.9999999999999546,
+    "specificity": 0.0,
+    "f1": 0.578947368420626,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "confusion_matrix": {
+      "tn": 0,
+      "fp": 32,
+      "fn": 0,
+      "tp": 22
+    }
+  },
+  "n_slides": 54,
+  "train_config": {
+    "model": "p4",
+    "data_fraction": 0.2,
+    "n_train": 52428,
+    "epochs": 5,
+    "batch_size": 16,
+    "lr": 0.001,
+    "aug": "standard",
+    "seed": 44,
+    "n_params": 388113
+  },
+  "note": "PILOT result - not the final experiment."
+}

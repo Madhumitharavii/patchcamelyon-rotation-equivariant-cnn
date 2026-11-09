@@ -1,0 +1,9 @@
+{
+  "tune_set": "fixed 4096-patch validation selection subset (seed 12345)",
+  "hold_set_n": 28672,
+  "n_slides_hold": 54,
+  "threshold_rule": "Youden J on tune set",
+  "bootstrap": "slide-clustered, paired, 2000 replicates, seed 0",
+  "metrics_at_threshold": "acc/f1/sens/spec use each model's own tuned threshold",
+  "caveat": "Bootstrap covers evaluation-slide sampling only; not training-seed variance (3 seeds)."
+}

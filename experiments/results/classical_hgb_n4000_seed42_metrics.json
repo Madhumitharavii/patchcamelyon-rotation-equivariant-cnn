@@ -1,0 +1,69 @@
+{
+  "run_name": "classical_hgb_n4000_seed42",
+  "label": "SUBSET classical baseline (pilot, not final)",
+  "n_train": 4000,
+  "n_val": 4096,
+  "n_features": 70,
+  "feature_config": {
+    "colour_hist": {
+      "space": "HSV",
+      "bins_per_channel": 16,
+      "range": [
+        0,
+        1
+      ],
+      "density": true
+    },
+    "lbp": {
+      "P": 8,
+      "R": 1,
+      "method": "uniform",
+      "bins": 10,
+      "on": "grayscale"
+    },
+    "glcm": {
+      "levels": 32,
+      "distances": [
+        1,
+        3
+      ],
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135
+      ],
+      "symmetric": true,
+      "normed": true,
+      "props": [
+        "contrast",
+        "dissimilarity",
+        "homogeneity",
+        "energy",
+        "correlation",
+        "ASM"
+      ],
+      "aggregation": "mean over angles, per distance"
+    }
+  },
+  "classifier": "HistGradientBoostingClassifier(default params, early_stopping=True)",
+  "feature_extraction_sec": 21.86304211616516,
+  "fit_sec": 0.4205160140991211,
+  "val_metrics": {
+    "n": 4096,
+    "threshold": 0.5,
+    "accuracy": 0.79345703125,
+    "precision": 0.8456221198156677,
+    "recall_sensitivity": 0.7174975562072333,
+    "specificity": 0.8692682926829265,
+    "f1": 0.7763088313056901,
+    "auroc": 0.8886851202822879,
+    "auprc": 0.8918219302808559,
+    "confusion_matrix": {
+      "tn": 1782,
+      "fp": 268,
+      "fn": 578,
+      "tp": 1468
+    }
+  }
+}
