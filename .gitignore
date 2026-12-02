@@ -42,6 +42,8 @@ experiments/results/*
 !experiments/results/*_metrics.json
 !experiments/results/final/
 !experiments/results/full_100pct_runtimes.tsv
+!experiments/results/calibration_robustness/
+experiments/results/calibration_robustness/*.npz
 # local pre-100% backups of the 5%/20% results, kept on disk only
 experiments/results/archive_*/
 experiments/results/final/archive_*/

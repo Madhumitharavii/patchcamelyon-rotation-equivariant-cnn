@@ -1,0 +1,7 @@
+{
+  "split": "validation HOLD (28,672 patches, 54 slides); test split not used",
+  "inputs": "saved <run>_eval-valid_predictions.csv; no model re-run",
+  "ece_bins": "15 equal-width bins on [0, 1]",
+  "bootstrap": "slide-clustered paired, 2000 replicates, rng seed 0; lower = better calibrated",
+  "runs": "5%/20%/100% x seeds 42,43,44 x {baseline,p4}, standard aug"
+}

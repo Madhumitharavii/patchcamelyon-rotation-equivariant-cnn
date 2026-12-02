@@ -52,6 +52,22 @@ patches, test = official PCam test split.
 
 **Full tables:** `experiments/results/README.md` (validation) and `experiments/results/final/README.md` (FINAL TEST).
 
+### Calibration and synthetic robustness (validation HOLD only; post-hoc, added 2026-12-02)
+These analyses use only the 28,672 held-out validation patches. The test split was not used.
+- **Calibration.** ECE, MCE, Brier, NLL and reliability diagrams were computed.
+  - The two models are similarly calibrated. No p4 − baseline difference in ECE or Brier excludes zero in the slide-bootstrap CIs.
+  - Seed-mean ECE was 0.03–0.08 for both models.
+  - Both models under-predict tumour probability at low and middle scores.
+- **Robustness.** The sweep used brightness ±0.1, hue ±0.05, Gaussian blur σ=1, and 90°/45° rotation, with validation thresholds fixed.
+  - p4 is exactly invariant to 90° rotation (AUROC change 1e-8).
+  - A 45° rotation costs both models ≤0.024 AUROC.
+  - Photometric shifts and blur are the main weakness, costing 0.02–0.17 AUROC and mostly reducing sensitivity.
+  - p4's average photometric drop is lower at every fraction, but the seed ranges separate only at 20%, and one 100% seed of
+    each model is very unstable under hue +0.05.
+  - These are synthetic tests with 3 seeds and no significance test; they are not external validation.
+
+Details: `experiments/results/calibration_robustness/README.md`.
+
 ## Dataset: PatchCamelyon (PCam)
 - Repo https://github.com/basveeling/pcam · data https://zenodo.org/records/2546921 (MIT licence).
 - Veeling, Linmans, Winkens, Cohen, Welling. *Rotation Equivariant CNNs for Digital Pathology*, MICCAI 2018
@@ -103,6 +119,11 @@ On a laptop, prevent sleep during long runs (`caffeinate -i ...` on macOS).
 .venv/bin/python -m src.utils.stats_analysis --n_boot 2000                              # val thresholds + bootstrap
 bash experiments/configs/final_test_eval.sh                                             # FINAL test (run once)
 ```
+Calibration and robustness (validation HOLD only; test split not used):
+```bash
+.venv/bin/python -m src.utils.calibration_analysis --n_boot 2000   # ECE/MCE/Brier/NLL + reliability diagrams from saved predictions
+.venv/bin/python -m src.utils.robustness_eval                       # 18 checkpoints x 8 perturbation conditions (~70 min on M4/MPS)
+```
 Grad-CAM: `.venv/bin/python -m src.explainability.gradcam --ckpt <ckpt> --pred_csv <run>_eval-valid_predictions.csv`.
 
 ### Exact configuration
@@ -152,8 +173,9 @@ rotation axis. The invariance holds only for multiples of 90°.
   - At 100%, the best epochs were 2–3 and validation AUROC fluctuated between epochs, so the single-checkpoint results are noisy.
   - The 100% numbers should not be read as converged performance.
 - **Multiple comparisons.** Many metrics were examined without correction.
-- **Synthetic robustness only.** Brightness/hue perturbation functions exist (`src/data/preprocessing.py`), but no robustness
-  experiment was run. Synthetic perturbation is not external validation.
+- **Synthetic robustness only.** The robustness sweep (brightness, hue, blur, rotation; one severity each) is synthetic and was
+  run post hoc on validation HOLD with 3 seeds and no significance test. Synthetic perturbation is not external validation.
+- **No recalibration.** Calibration was measured but not corrected (no temperature scaling).
 - **No external validation.** Data from other centres or datasets was not evaluated.
 - Grad-CAM is a qualitative debugging aid and carries no biological or clinical meaning.
 
@@ -163,10 +185,11 @@ src/data/          download_pcam.py, audit_dataset.py, dataset.py (lazy HDF5), p
 src/models/        baseline_cnn.py, rotation_equivariant.py, classical_baseline.py
 src/training/      train.py, evaluate.py
 src/utils/         metrics.py, reproducibility.py, aggregate_results.py, stats_analysis.py,
-                   final_test_analysis.py, benchmark.py
+                   final_test_analysis.py, benchmark.py, calibration_analysis.py, robustness_eval.py
 src/explainability gradcam.py
 tests/             test_equivariance.py
 experiments/configs/  exact run scripts
 experiments/results/  validation summaries (README.md, CSV/JSON); final/ = FINAL TEST results and figures
+                      calibration_robustness/ = post-hoc calibration + synthetic robustness (validation HOLD only)
 ```
 Data, checkpoints, per-run prediction CSVs and logs are git-ignored (see `.gitignore`).

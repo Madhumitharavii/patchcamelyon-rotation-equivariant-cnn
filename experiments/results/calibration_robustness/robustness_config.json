@@ -1,0 +1,17 @@
+{
+  "split": "validation HOLD (28,672 patches, 54 slides); test split not used",
+  "conditions": [
+    "clean",
+    "bright-0.1",
+    "bright+0.1",
+    "hue-0.05",
+    "hue+0.05",
+    "blur-s1",
+    "rot90",
+    "rot45"
+  ],
+  "perturbations": "applied in [0,1] pixel space before (x-0.5)/0.5 normalisation; deterministic",
+  "threshold": "each run's Youden threshold from the validation TUNE subset, not re-tuned",
+  "caveat": "synthetic stress tests on two-centre Camelyon16 data; not external validation",
+  "uncertainty": "mean and std over 3 training seeds; no slide bootstrap for this sweep"
+}

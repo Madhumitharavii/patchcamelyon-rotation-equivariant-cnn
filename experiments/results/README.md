@@ -26,7 +26,8 @@
 | Numerical equivariance + invariance tests | **pass** |
 | Train (Adam, BCEWithLogits, early stopping, best-ckpt) + evaluate (metrics, ROC/PR/CM plots) | done |
 | Grad-CAM (TP/TN/FP/FN panel) | done, qualitative only |
-| Brightness / hue perturbation functions | implemented, called in a smoke test only; no robustness experiment run |
+| Calibration (ECE/MCE/Brier/NLL, reliability diagrams) | done post hoc (2026-12-02), validation HOLD only → `calibration_robustness/` |
+| Synthetic robustness sweep (brightness, hue, blur, rot90, rot45) | done post hoc (2026-12-02), validation HOLD only → `calibration_robustness/` |
 | Slide (wsi) aggregation | done (proxy only, see below) |
 
 ## Dataset audit (from the actual files)
@@ -243,7 +244,7 @@ Observations (validation only):
 1. Longer training with an LR schedule (the 5-epoch budget is the main limitation, especially at 100%).
 2. A compute-matched baseline (wider CNN) in addition to the parameter-matched one.
 3. Normalisation from training-set statistics instead of fixed 0.5/0.5.
-4. Robustness sweeps (brightness/hue are implemented but not run; synthetic only). There is no external validation.
+4. ~~Robustness sweeps~~ done post hoc on validation HOLD (2026-12-02, `calibration_robustness/`). Still missing: multiple severity levels, a significance test, recalibration, and external validation.
 5. More seeds (training-seed variance is not covered by the bootstrap); DeLong tests; multiplicity correction.
-6. A D4 (flip + rotation) equivariant variant; robustness to rotations other than multiples of 90°.
+6. A D4 (flip + rotation) equivariant variant. 45° rotation was tested only as a single synthetic condition.
 7. pytest is not installed in `.venv`; the tests run as a plain script.
